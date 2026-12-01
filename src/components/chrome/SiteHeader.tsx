@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react'
 import { NAV, PERSON } from '@/data/content'
 import { asset } from '@/lib/asset'
 import { EASE } from '@/lib/ease'
-import { useScrollLock } from '@/lib/hooks'
+import { useMediaQuery, useScrollLock } from '@/lib/hooks'
 import { ThemeToggle } from '@/components/chrome/ThemeToggle'
 import { MotionSwitch } from '@/components/chrome/MotionSwitch'
 import { Button } from '@/components/ui/Button'
-import { Monogram } from '@/components/ui/Monogram'
+import { Logo } from '@/components/ui/Logo'
 import { CloseIcon, DocIcon, GitHubIcon, LinkedInIcon, MenuIcon } from '@/components/ui/Icons'
 
 /** Which section crosses the middle band of the viewport (one observer, no scroll work). */
@@ -40,40 +40,38 @@ export function Header() {
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 })
   const [scrolled, setScrolled] = useState(false)
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 48))
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24))
   const active = useActiveSection(IDS)
+  const wide = useMediaQuery('(min-width: 768px)')
   const [open, setOpen] = useState(false)
-  useScrollLock(open)
+  const menu = open && !wide
+  useScrollLock(menu)
 
   useEffect(() => {
-    if (!open) return
+    if (!menu) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open])
-
-  const solid = scrolled || open
+  }, [menu])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-[70]">
-      <motion.span aria-hidden="true" className="metal absolute inset-x-0 top-0 h-[2px] origin-left" style={{ scaleX: progress }} />
+    <header className={`site-header ${scrolled || menu ? 'is-solid' : ''}`}>
+      <motion.span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] origin-left" style={{ scaleX: progress, background: 'var(--grad)' }} />
       <div className="shell">
         <motion.div
-          className={`pointer-events-auto relative mt-3 flex h-14 items-center justify-between rounded-full pl-2 pr-2 transition-[background-color,box-shadow,border-color] duration-400 ${
-            solid ? 'glass border border-rule shadow-[0_18px_40px_-24px_rgba(0,0,0,0.6)]' : 'border border-transparent'
-          }`}
-          initial={{ y: -24, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: EASE.outExpo, delay: 0.1 }}
+          className="relative grid h-[68px] grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, ease: EASE.outExpo }}
         >
-          <a href="#hero" className="group flex items-center gap-3 rounded-full py-1 pl-1 pr-3" aria-label="Rahul Rajput — top">
-            <Monogram size={38} />
-            <span className="hidden font-display text-[length:var(--step-0)] sm:inline">{PERSON.name}</span>
+          <a href="#hero" className="flex min-h-11 items-center gap-2.5 justify-self-start" aria-label={`${PERSON.name} — back to the top`}>
+            <Logo size={34} />
+            <span className="whitespace-nowrap text-[length:var(--step-0)] font-bold tracking-[-0.03em]">{PERSON.name}</span>
           </a>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
             {NAV.map((n) => {
               const on = active === n.id
               return (
@@ -81,38 +79,33 @@ export function Header() {
                   key={n.id}
                   href={`#${n.id}`}
                   aria-current={on ? 'true' : undefined}
-                  className={`relative rounded-full px-3.5 py-2 text-[length:var(--step--1)] font-medium transition-colors duration-200 ${on ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
+                  className={`relative inline-flex min-h-11 items-center px-4 text-[length:var(--step--1)] font-semibold transition-colors duration-200 ${on ? 'text-ink' : 'text-ink-soft hover:text-ink'}`}
                 >
-                  {n.label}
-                  {on && <motion.span layoutId="nav-underline" className="absolute inset-x-3.5 -bottom-0.5 h-px bg-copper" transition={{ duration: 0.35, ease: EASE.outExpo }} />}
+                  {on && <motion.span layoutId="nav-mark" className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-accent" transition={{ duration: 0.35, ease: EASE.outExpo }} />}
+                  <span className="relative">{n.label}</span>
                 </a>
               )
             })}
           </nav>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 justify-self-end">
             <ThemeToggle />
-            <Button href="#contact" size="sm" className="hidden sm:inline-flex">
-              Let’s talk
-            </Button>
-            <button
-              type="button"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink md:hidden"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? <CloseIcon /> : <MenuIcon />}
+            <span className="hidden sm:block">
+              <Button href="#contact" size="sm">
+                Let’s talk
+              </Button>
+            </span>
+            <button type="button" className="icon-btn text-ink md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+              {menu ? <CloseIcon /> : <MenuIcon />}
             </button>
           </div>
         </motion.div>
 
         <AnimatePresence>
-          {open && (
+          {menu && (
             <motion.div
               id="mobile-menu"
-              className="pointer-events-auto card glass mt-2 p-3 md:hidden"
+              className="card glass mb-3 p-3 md:hidden"
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -124,25 +117,24 @@ export function Header() {
                     key={n.id}
                     href={`#${n.id}`}
                     onClick={() => setOpen(false)}
-                    className="font-display flex min-h-12 items-center justify-between rounded-xl px-3 text-[length:var(--step-1)] hover:bg-panel"
+                    className="h-card flex min-h-14 items-center rounded-2xl px-4 hover:bg-panel"
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.35, ease: EASE.outExpo, delay: 0.05 + i * 0.05 }}
+                    transition={{ duration: 0.35, ease: EASE.outExpo, delay: 0.05 + i * 0.04 }}
                   >
                     {n.label}
-                    <span className="mono text-[length:var(--step--2)] text-copper">0{i + 1}</span>
                   </motion.a>
                 ))}
               </nav>
               <div className="mt-2 flex items-center justify-between gap-2 border-t border-rule px-1 pt-3">
-                <div className="flex items-center gap-1">
-                  <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:text-copper">
+                <div className="flex items-center">
+                  <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn">
                     <LinkedInIcon />
                   </a>
-                  <a href={PERSON.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:text-copper">
+                  <a href={PERSON.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn">
                     <GitHubIcon />
                   </a>
-                  <a href={asset(PERSON.resume)} download aria-label="Download résumé (PDF)" className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:text-copper">
+                  <a href={asset(PERSON.resume)} download aria-label="Download résumé (PDF)" className="icon-btn">
                     <DocIcon />
                   </a>
                 </div>

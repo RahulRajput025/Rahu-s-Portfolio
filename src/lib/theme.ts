@@ -3,7 +3,7 @@ import { createStore } from './store'
 
 export type Theme = 'dark' | 'light'
 const KEY = 'rr-theme'
-const THEME_COLOR: Record<Theme, string> = { dark: '#090D16', light: '#F5F3EE' }
+const THEME_COLOR: Record<Theme, string> = { dark: '#0C0A15', light: '#F9F8FD' }
 
 const isClient = typeof document !== 'undefined'
 

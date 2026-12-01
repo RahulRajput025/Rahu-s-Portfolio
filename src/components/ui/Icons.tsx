@@ -1,8 +1,9 @@
 import type { SVGProps } from 'react'
 
-const base = (p: SVGProps<SVGSVGElement>) => ({ width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true, ...p })
+type P = SVGProps<SVGSVGElement>
+const line = (p: P): P => ({ width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, ...p })
 
-export const LinkedInIcon = (p: SVGProps<SVGSVGElement>) => (
+export const LinkedInIcon = (p: P) => (
   <svg width={20} height={20} viewBox="0 0 24 24" aria-hidden="true" {...p}>
     <path
       fill="currentColor"
@@ -10,8 +11,7 @@ export const LinkedInIcon = (p: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 )
-
-export const GitHubIcon = (p: SVGProps<SVGSVGElement>) => (
+export const GitHubIcon = (p: P) => (
   <svg width={20} height={20} viewBox="0 0 16 16" aria-hidden="true" {...p}>
     <path
       fill="currentColor"
@@ -19,94 +19,122 @@ export const GitHubIcon = (p: SVGProps<SVGSVGElement>) => (
     />
   </svg>
 )
-
-export const ArrowNE = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M7 17 17 7M9 7h8v8" />
-  </svg>
-)
-export const ArrowDown = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M12 4v16M6 14l6 6 6-6" />
-  </svg>
-)
-export const ArrowUp = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M12 20V4M6 10l6-6 6 6" />
-  </svg>
-)
-export const ArrowRight = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M4 12h16M14 6l6 6-6 6" />
-  </svg>
-)
-export const SendIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" />
-  </svg>
-)
-export const DocIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M7 3h7l5 5v13H7z" />
-    <path d="M14 3v5h5M10 13h6M10 17h6" />
-  </svg>
-)
-export const CheckIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M4 12.5 9.5 18 20 6" />
-  </svg>
-)
-export const MenuIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M4 7h16M4 12h16M4 17h16" />
-  </svg>
-)
-export const CloseIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M6 6l12 12M18 6 6 18" />
-  </svg>
-)
-
-/* expertise icons */
-export const WebIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <rect x="3" y="4" width="18" height="15" rx="2.5" />
-    <path d="M3 9h18M7 6.5h.01M10 6.5h.01" />
-    <path d="M7 13h5M7 16h8" />
-  </svg>
-)
-export const MobileIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
-    <path d="M10.5 5.5h3M11 18h2" />
-  </svg>
-)
-export const ServerIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <rect x="3" y="4" width="18" height="6" rx="2" />
-    <rect x="3" y="14" width="18" height="6" rx="2" />
-    <path d="M7 7h.01M7 17h.01M12 10v4" />
-  </svg>
-)
-export const SparkIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
-    <circle cx="12" cy="12" r="2.5" />
-  </svg>
-)
-export const PlayStoreIcon = (p: SVGProps<SVGSVGElement>) => (
+export const PlayStoreIcon = (p: P) => (
   <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden="true" {...p}>
     <path fill="currentColor" d="M3.6 2.2 13.4 12l-9.8 9.8c-.4-.2-.6-.7-.6-1.2V3.4c0-.5.2-1 .6-1.2Zm11.3 8.3L5.3 1l11.4 6.6-1.8 2.9Zm0 3 1.8 2.9L5.3 23l9.6-9.5Zm1.4-1.5 2.4-1.4c1-.6 1-1.6 0-2.2l-2.4-1.4L14 12l2.3 0Z" />
   </svg>
 )
-export const AppleIcon = (p: SVGProps<SVGSVGElement>) => (
+export const AppleIcon = (p: P) => (
   <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden="true" {...p}>
     <path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.9-1.1-2.9-4.4ZM13.9 5.2c.7-.8 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4Z" />
   </svg>
 )
-export const GlobeIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base({ width: 16, height: 16, ...p })}>
+
+export const GlobeIcon = (p: P) => (
+  <svg {...line({ width: 16, height: 16, ...p })}>
     <circle cx="12" cy="12" r="9" />
     <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </svg>
+)
+export const ArrowNE = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M7 17 17 7M9 7h8v8" />
+  </svg>
+)
+export const ArrowDown = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M12 4v16M6 14l6 6 6-6" />
+  </svg>
+)
+export const ArrowUp = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M12 20V4M6 10l6-6 6 6" />
+  </svg>
+)
+export const ArrowRight = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M4 12h16M14 6l6 6-6 6" />
+  </svg>
+)
+export const SendIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" />
+  </svg>
+)
+export const DocIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M7 3h7l5 5v13H7z" />
+    <path d="M14 3v5h5M10 13h6M10 17h6" />
+  </svg>
+)
+export const CheckIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M4 12.5 9.5 18 20 6" />
+  </svg>
+)
+export const MenuIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M4 8h16M4 16h16" />
+  </svg>
+)
+export const CloseIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+)
+export const SunIcon = (p: P) => (
+  <svg {...line(p)}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" />
+  </svg>
+)
+export const MoonIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" />
+  </svg>
+)
+
+export const PauseIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M9 6v12M15 6v12" />
+  </svg>
+)
+export const PlayIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M8 5.5v13l10-6.5Z" />
+  </svg>
+)
+export const ShieldIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="M12 3 5 5.6v5.2c0 4.5 2.9 8.3 7 10.2 4.1-1.9 7-5.7 7-10.2V5.6Z" />
+    <path d="m9 11.8 2.2 2.2 3.9-4" />
+  </svg>
+)
+
+/* the four technologies floating around the portrait */
+export const ReactIcon = (p: P) => (
+  <svg {...line({ strokeWidth: 1.4, ...p })}>
+    <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+  </svg>
+)
+export const NodeIcon = (p: P) => (
+  <svg {...line(p)}>
+    <path d="m12 2.6 8.2 4.7v9.4L12 21.4l-8.2-4.7V7.3Z" />
+    <path d="M9.6 10v4.6c0 1-.6 1.5-1.6 1.5M15.6 10.6c-2.6-1.1-3.9 1.4-1.6 1.9 2.4.5 1.8 3.3-1.2 2.2" />
+  </svg>
+)
+export const TsIcon = (p: P) => (
+  <svg {...line(p)}>
+    <rect x="3" y="3" width="18" height="18" rx="4" />
+    <path d="M6.5 11h5M9 11v6M17 11.6c-2.9-1.3-4.2 1.6-1.7 2.2 2.6.6 1.9 3.9-1.5 2.6" />
+  </svg>
+)
+export const MobileIcon = (p: P) => (
+  <svg {...line(p)}>
+    <rect x="7" y="2.5" width="10" height="19" rx="2.8" />
+    <path d="M10.6 5.4h2.8M11 18.4h2" />
   </svg>
 )

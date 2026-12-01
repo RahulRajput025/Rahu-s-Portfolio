@@ -5,7 +5,7 @@ import { useReducedMotionPref } from '@/lib/motionPrefs'
 
 /**
  * Word-mask rise: each word climbs out of its own overflow-hidden mask.
- * `*word*` marks italic copper emphasis. Splits by word only; the element
+ * `*word*` marks accent emphasis. Splits by word only; the element
  * keeps the full text as aria-label and the spans are aria-hidden.
  */
 export interface RiseProps {
@@ -78,7 +78,7 @@ export function Rise({
     <Fragment key={i}>
       <span className="mask inline-block align-top" aria-hidden="true">
         <motion.span
-          className={`inline-block will-change-transform ${w.em ? 'italic font-light text-copper' : ''}`}
+          className={`inline-block will-change-transform ${w.em ? 'em' : ''}`}
           variants={wordVariants}
           custom={{ duration }}
           style={reduced ? { transform: 'none' } : undefined}

@@ -1,16 +1,15 @@
 /**
- * The only source of claims on the site. Facts come from Rahul_Resume_2k26.pdf
- * (Oct 2026) and from public store / site listings checked on 2026-10-20.
+ * The only source of claims on the site. Career facts up to Sep 2026 come from
+ * Rahul_Resume_2k26.pdf (Oct 2026) and public store / site listings. The Rentdigi & GSK
+ * entry describes the four public sites as they read on 2026-12-01; its role title and
+ * dates are not on the résumé, so they are kept general until confirmed.
+ * Every product is shown inside the company that owns it.
  * No phone number or e-mail appears anywhere on the page: contact is the form.
  */
 
-export const AS_OF = 'Oct 2026'
-
 export const PERSON = {
   name: 'Rahul Rajput',
-  initials: 'RR',
-  role: 'Software Engineer',
-  focus: 'Full-Stack & Mobile',
+  role: 'Full-Stack & Mobile Engineer',
   location: 'Mohali, Punjab, India',
   locationShort: 'Mohali, India',
   timezone: 'Asia/Kolkata',
@@ -18,76 +17,140 @@ export const PERSON = {
   linkedin: 'https://www.linkedin.com/in/rahul-rajput-828a71216/',
   github: 'https://github.com/RahulRajput025',
   resume: 'Rahul-Rajput-Resume.pdf',
-  portrait: { large: 'rahul-1122.webp', small: 'rahul-720.webp', alt: 'Rahul Rajput' },
 } as const
 
+export type TechIcon = 'react' | 'mobile' | 'node' | 'ts'
+
 export const HERO = {
-  kicker: 'Software Engineer · Full-Stack & Mobile',
-  title: 'Rahul Rajput',
-  line: 'Web and mobile products, built end to end and *shipped.*',
+  availability: 'Available for freelance & collaborative work',
   lead: 'Three-plus years leading React, React Native and Node.js products that are live today — on the web, Google Play and the App Store.',
   stats: [
     { value: 3, suffix: '+', label: 'years shipping' },
-    { value: 4, suffix: '', label: 'live platforms' },
-    { value: 9, suffix: '', label: 'app-store listings' },
+    { value: 4, suffix: '', label: 'companies' },
+    { value: 9, suffix: '', label: 'store listings' },
   ] as { value: number; suffix: string; label: string }[],
-  chips: ['React', 'React Native', 'Node.js', 'TypeScript'],
-  badge: 'Technical Lead · 2024 – 2026',
+  chips: [
+    { label: 'React', icon: 'react' },
+    { label: 'Node.js', icon: 'node' },
+    { label: 'React Native', icon: 'mobile' },
+    { label: 'TypeScript', icon: 'ts' },
+  ] as { label: string; icon: TechIcon }[],
 } as const
 
 export type Surface = 'Web' | 'Android' | 'iOS' | 'Backend'
-export type Visual =
-  | { kind: 'shots'; id: string }
-  | { kind: 'dashboard' }
-  | { kind: 'migration' }
-  | { kind: 'chat' }
-  | { kind: 'sites' }
-  | { kind: 'angular' }
+export type LinkKind = 'site' | 'play' | 'appstore' | 'github'
+/** 3D figures stand in for work that has no public preview */
+export type FigureKind = 'childcare' | 'migration' | 'chat' | 'campus' | 'angular' | 'heart' | 'cap' | 'shop'
 
 export type Project = {
   id: string
   name: string
+  /** what it is, one line */
   what: string
-  points: string[]
+  /** what is in it, or what I did on it, one line */
+  built: string
   surfaces: Surface[]
   stack: string[]
-  links: { label: string; href: string; kind: 'site' | 'play' | 'appstore' | 'github' }[]
-  visual: Visual
+  links: { label: string; href: string; kind: LinkKind }[]
+  /** captures of the live site, three phone screens, or a 3D figure */
+  preview: { kind: 'site' } | { kind: 'phones' } | { kind: 'figure'; figure: FigureKind; alt: string }
   note?: string
 }
 
-export type Employer = {
+export type Company = {
   id: string
-  numeral: string
-  company: string
+  name: string
+  /** short name for the strip under the hero */
+  short: string
+  /** the company’s own icon, public/logos/<id>.webp; the tile behind it when white would hide it */
+  logoTile?: string
   url?: string
   role: string
   period: string
+  periodShort: string
   place: string
   summary: string
-  owned: string[]
+  /** who owns the products, in one line */
+  owner: string
+  /** two shades of the palette for this company’s stage and figures */
+  tint: [string, string]
   projects: Project[]
 }
 
-/** Everything shipped, presented inside the employer it was built for. */
-export const EMPLOYERS: Employer[] = [
+/** Newest first. Everything shipped sits inside the company it was built for. */
+export const COMPANIES: Company[] = [
+  {
+    id: 'rentdigi',
+    name: 'Rentdigi & GSK Properties',
+    short: 'Rentdigi & GSK',
+    role: 'Full-Stack & Mobile Engineer',
+    period: 'Present',
+    periodShort: 'Now',
+    place: 'Edmonton, Canada',
+    summary: 'A rental ecosystem run from Edmonton, Alberta: a marketplace, a property-management platform, a rental company and their leader’s own site.',
+    owner: 'Products of Rentdigi, Rentdigicare, GSK Properties and Sunny Dihana, worked on as part of my current role.',
+    tint: ['#8d6bff', '#6f86ff'],
+    projects: [
+      {
+        id: 'rentdigi',
+        name: 'Rentdigi',
+        what: 'Renter-first rental marketplace for Canada and the U.S.',
+        built: 'Verified listings, AI-powered search, free landlord listings and a public Rent Index.',
+        surfaces: ['Web'],
+        stack: ['Next.js', 'React', 'Tailwind CSS'],
+        links: [{ label: 'rentdigi.com', href: 'https://rentdigi.com', kind: 'site' }],
+        preview: { kind: 'site' },
+      },
+      {
+        id: 'gsk',
+        name: 'GSK Properties',
+        what: 'Rental homes and apartments across 14 communities in five Alberta cities.',
+        built: 'Property search, maintenance requests, visitor parking and a live Alberta Rent Tracker.',
+        surfaces: ['Web'],
+        stack: ['Next.js', 'React', 'Tailwind CSS'],
+        links: [{ label: 'gskproperties.ca', href: 'https://gskproperties.ca', kind: 'site' }],
+        preview: { kind: 'site' },
+      },
+      {
+        id: 'sunny',
+        name: 'Sunny Dihana',
+        what: 'Personal site of the founder of Rentdigi and Rentdigicare.',
+        built: 'Ventures, portfolio and mentorship enquiries, in a dark editorial design.',
+        surfaces: ['Web'],
+        stack: ['Next.js', 'React', 'Tailwind CSS'],
+        links: [{ label: 'sunnydihana.com', href: 'https://sunnydihana.com', kind: 'site' }],
+        preview: { kind: 'site' },
+      },
+      {
+        id: 'rentdigicare',
+        name: 'Rentdigicare',
+        what: 'Property-management platform for owners, managers and contractors.',
+        built: 'Online maintenance, vacancies, vendors and tenant screening in one place.',
+        surfaces: ['Web'],
+        stack: ['React', 'Bootstrap'],
+        links: [{ label: 'rentdigicare.com', href: 'https://rentdigicare.com', kind: 'site' }],
+        preview: { kind: 'site' },
+      },
+    ],
+  },
   {
     id: 'vedicvaibhav',
-    numeral: '01',
-    company: 'Vedic Vaibhav Dot Com Pvt Ltd',
+    name: 'Vedic Vaibhav Dot Com Pvt Ltd',
+    short: 'Vedic Vaibhav',
     url: 'https://vedicvaibhav.com',
     role: 'Software Engineer · Technical Lead',
     period: 'Aug 2024 – Sep 2026',
+    periodShort: '2024 – 2026',
     place: 'India',
-    summary:
-      'Led engineering for the company’s consumer platforms and their Android and iOS apps, and for ChildcarePro, its flagship B2B product — owning architecture, delivery, code reviews and releases end to end, while running proposals, pricing and go-to-market with the founders.',
-    owned: ['Technical leadership', 'Architecture', 'React / React Native / Node.js', 'Releases on both stores', 'Business & sales ops'],
+    summary: 'Led engineering for the company’s consumer platforms, their Android and iOS apps, and ChildcarePro — architecture, delivery, code reviews and releases, end to end.',
+    owner: 'All five are products of Vedic Vaibhav Dot Com Pvt Ltd, engineered under my technical lead.',
+    tint: ['#a36bff', '#7f7bff'],
     projects: [
       {
         id: 'vedicvaibhav',
         name: 'Vedic Vaibhav',
         what: 'Flagship platform for online puja, chadhava and prasad booking from temples across India.',
-        points: ['Owned the React web app, the React Native apps and the Node.js APIs end to end', 'Published and maintained on Google Play and the App Store', 'Razorpay payments, bookings and order flows'],
+        built: 'Led the React web app, the React Native apps and the Node.js APIs, with Razorpay payments, bookings and orders.',
         surfaces: ['Web', 'Android', 'iOS'],
         stack: ['React', 'React Native', 'Node.js', 'MongoDB', 'Razorpay'],
         links: [
@@ -95,51 +158,37 @@ export const EMPLOYERS: Employer[] = [
           { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.rahulrajput025.client', kind: 'play' },
           { label: 'App Store', href: 'https://apps.apple.com/in/app/vedicvaibhav/id6765667844', kind: 'appstore' },
         ],
-        visual: { kind: 'shots', id: 'vedicvaibhav' },
+        preview: { kind: 'site' },
       },
       {
         id: 'astrovaibhav',
         name: 'Astro Vaibhav',
         what: 'Astrologer consultations by chat and call, billed by the minute.',
-        points: ['Real-time chat and voice on Node.js and WebSockets', 'Per-minute billing, wallet flows and Razorpay', 'AI astrology chat and automated Kundali reports with Node.js and Python'],
+        built: 'Real-time chat and voice on WebSockets, per-minute wallet billing, AI astrology chat and automated Kundali reports.',
         surfaces: ['Web', 'Android'],
         stack: ['Node.js', 'WebSockets', 'React Native', 'Python', 'Razorpay'],
         links: [
           { label: 'astrovaibhav.com', href: 'https://astrovaibhav.com', kind: 'site' },
           { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.rahulrajput025.astro', kind: 'play' },
         ],
-        visual: { kind: 'shots', id: 'astrovaibhav' },
+        preview: { kind: 'site' },
       },
       {
         id: 'childcarepro',
         name: 'ChildcarePro',
-        what: 'Childcare management platform for Australian Long Day Care, OSHC and Family Day Care providers.',
-        points: ['Multi-service dashboard: enrolments, attendance and sign-in, bookings', 'Educator and staff management, parent communication, billing', 'Compliance reporting for Australia’s Child Care Subsidy (CCS) environment'],
+        what: 'Childcare management platform for Australian providers.',
+        built: 'Enrolments, attendance, billing and CCS compliance reporting in one dashboard.',
         surfaces: ['Web'],
         stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
         links: [],
-        visual: { kind: 'dashboard' },
+        preview: { kind: 'figure', figure: 'childcare', alt: 'A 3D scene: a childcare house, toy blocks, a ring stacker and an attendance dashboard' },
         note: 'Private B2B platform',
-      },
-      {
-        id: 'panditji',
-        name: 'Pandit Ji At Request',
-        what: 'On-demand pandit booking for puja, havan and ceremonies.',
-        points: ['Booking, scheduling and payments in one flow', 'A pandit-side app for bookings, calls and navigation', 'Shipped on the web, Android and iOS'],
-        surfaces: ['Web', 'Android', 'iOS'],
-        stack: ['React', 'React Native', 'Node.js', 'Razorpay'],
-        links: [
-          { label: 'panditjiatrequest.com', href: 'https://panditjiatrequest.com', kind: 'site' },
-          { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.panditJiAtReqapp', kind: 'play' },
-          { label: 'App Store', href: 'https://apps.apple.com/in/app/pandit-ji-at-request/id6762001802', kind: 'appstore' },
-        ],
-        visual: { kind: 'shots', id: 'panditji' },
       },
       {
         id: 'vedicshop',
         name: 'Vedic Shop',
         what: 'Spiritual products e-commerce with its own Android and iOS apps.',
-        points: ['Catalogue, cart and order management', 'Shared accounts, wallet and payment infrastructure', 'Released on Google Play and the App Store'],
+        built: 'Catalogue, cart and orders on shared accounts, wallet and payments.',
         surfaces: ['Web', 'Android', 'iOS'],
         stack: ['React Native', 'Node.js', 'MongoDB'],
         links: [
@@ -147,82 +196,97 @@ export const EMPLOYERS: Employer[] = [
           { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.nirmanyu.NewVedicShop', kind: 'play' },
           { label: 'App Store', href: 'https://apps.apple.com/in/app/vedic-shop/id6766175387', kind: 'appstore' },
         ],
-        visual: { kind: 'shots', id: 'vedicshop' },
+        preview: { kind: 'site' },
+      },
+      {
+        id: 'panditji',
+        name: 'Pandit Ji At Request',
+        what: 'On-demand pandit booking for puja, havan and ceremonies.',
+        built: 'Booking, scheduling and payments in one flow, plus a pandit-side app.',
+        surfaces: ['Web', 'Android', 'iOS'],
+        stack: ['React', 'React Native', 'Node.js', 'Razorpay'],
+        links: [
+          { label: 'panditjiatrequest.com', href: 'https://panditjiatrequest.com', kind: 'site' },
+          { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.panditJiAtReqapp', kind: 'play' },
+          { label: 'App Store', href: 'https://apps.apple.com/in/app/pandit-ji-at-request/id6762001802', kind: 'appstore' },
+        ],
+        preview: { kind: 'phones' },
       },
     ],
   },
   {
     id: 'mind2web',
-    numeral: '02',
-    company: 'Mind2Web LLP',
+    name: 'Mind2Web LLP',
+    short: 'Mind2Web',
     url: 'https://mind2web.io',
     role: 'Associate Software Developer',
     period: 'Aug 2023 – May 2024',
+    periodShort: '2023 – 2024',
     place: 'Mohali',
-    summary:
-      'Built new features and led a full backend migration for Service Points, a large Netherlands-based drop-shipping platform, and engineered a scalable real-time chat system on Node.js and Redis.',
-    owned: ['Feature development', 'PHP → Node.js migration', 'MySQL → MongoDB migration', 'Real-time systems'],
+    summary: 'Built features and led the backend migration of a large Dutch drop-shipping platform, and engineered a real-time chat system.',
+    owner: 'Delivered as part of the Mind2Web team.',
+    tint: ['#6f86ff', '#9c7bff'],
     projects: [
       {
         id: 'servicepoints',
         name: 'Service Points',
-        what: 'Large Netherlands-based drop-shipping platform, served as a client.',
-        points: ['New features across CodeIgniter/PHP, React and Node.js, improving efficiency and user experience', 'Migrated the backend from PHP to Node.js', 'Migrated the database from MySQL to MongoDB for scalability and performance'],
+        what: 'Netherlands-based drop-shipping platform.',
+        built: 'Backend moved from PHP to Node.js, database from MySQL to MongoDB.',
         surfaces: ['Web'],
-        stack: ['Node.js', 'React', 'CodeIgniter', 'MongoDB', 'MySQL'],
+        stack: ['Node.js', 'React', 'MongoDB'],
         links: [{ label: 'servicepoints.nl', href: 'https://www.servicepoints.nl', kind: 'site' }],
-        visual: { kind: 'migration' },
-        note: 'Client platform',
+        preview: { kind: 'figure', figure: 'migration', alt: 'A 3D scene: parcels crossing a belt from an old PHP server to a new Node.js server' },
       },
       {
         id: 'chat',
-        name: 'Real-time chat platform',
-        what: 'Horizontally scalable messaging built on Node.js with Redis Pub/Sub.',
-        points: ['Pub/Sub fan-out so chat scales across server instances', 'AI chatbot response optimisation'],
+        name: 'Real-time chat',
+        what: 'Horizontally scalable messaging.',
+        built: 'Redis Pub/Sub fan-out so chat scales across server instances.',
         surfaces: ['Backend'],
-        stack: ['Node.js', 'Redis', 'Pub/Sub', 'WebSockets'],
+        stack: ['Node.js', 'Redis', 'WebSockets'],
         links: [],
-        visual: { kind: 'chat' },
+        preview: { kind: 'figure', figure: 'chat', alt: 'A 3D scene: messages travelling from a hub to three chat bubbles' },
       },
     ],
   },
   {
     id: 'impavid',
-    numeral: '03',
-    company: 'Impavid Technologies',
+    name: 'Impavid Technologies',
+    short: 'Impavid',
     url: 'https://impavid.in',
     role: 'Web Developer Intern',
     period: 'Feb – Jun 2023',
+    periodShort: '2023',
     place: 'Bangalore',
     summary: 'Delivered four live institutional and corporate websites and built two Angular applications in a five-month internship.',
-    owned: ['Front-end build', 'PHP / MySQL', 'Angular'],
+    owner: 'Delivered for Impavid’s clients during the internship.',
+    tint: ['#8a7bff', '#8fadff'],
     projects: [
       {
         id: 'sites',
         name: 'Four live websites',
-        what: 'Atria University · RLJIT · Ghousia Group of Technologies · Magsol Industry.',
-        points: ['Institutional and corporate sites built with HTML, CSS, Bootstrap, JavaScript, PHP and MySQL', 'Delivered live for real clients during the internship'],
+        what: 'Atria University, RLJIT, Ghousia Group and Magsol Industry.',
+        built: 'HTML, CSS, Bootstrap, JavaScript, PHP and MySQL.',
         surfaces: ['Web'],
-        stack: ['HTML', 'CSS', 'Bootstrap', 'JavaScript', 'PHP', 'MySQL'],
+        stack: ['PHP', 'MySQL', 'JavaScript'],
         links: [
-          { label: 'rljit.in', href: 'https://rljit.in', kind: 'site' },
-          { label: 'atriauniversity.edu.in', href: 'https://www.atriauniversity.edu.in', kind: 'site' },
-          { label: 'Magsol on GitHub', href: 'https://github.com/RahulRajput025/Php_Magsol_Industry_Website', kind: 'github' },
+          { label: 'RLJIT', href: 'https://rljit.in', kind: 'site' },
+          { label: 'Atria', href: 'https://www.atriauniversity.edu.in', kind: 'site' },
         ],
-        visual: { kind: 'sites' },
+        preview: { kind: 'figure', figure: 'campus', alt: 'A 3D scene: a university building with four website windows around it' },
       },
       {
         id: 'angular',
         name: 'Angular applications',
-        what: 'A blog on Angular + Firebase and a CRUD app on Angular, Node.js and MongoDB.',
-        points: ['Angular + Firebase blog application', 'Angular, Node.js and MongoDB CRUD application'],
+        what: 'A blog and a CRUD application.',
+        built: 'Angular with Firebase, and Angular with Node.js and MongoDB.',
         surfaces: ['Web'],
-        stack: ['Angular', 'Firebase', 'Node.js', 'MongoDB'],
+        stack: ['Angular', 'Firebase', 'MongoDB'],
         links: [
-          { label: 'Blog on GitHub', href: 'https://github.com/RahulRajput025/Angular-Blog-Website', kind: 'github' },
-          { label: 'CRUD on GitHub', href: 'https://github.com/RahulRajput025/Angular_Crud_App_small', kind: 'github' },
+          { label: 'Blog', href: 'https://github.com/RahulRajput025/Angular-Blog-Website', kind: 'github' },
+          { label: 'CRUD', href: 'https://github.com/RahulRajput025/Angular_Crud_App_small', kind: 'github' },
         ],
-        visual: { kind: 'angular' },
+        preview: { kind: 'figure', figure: 'angular', alt: 'A 3D scene: a shield with the letter A between two application cards' },
       },
     ],
   },
@@ -232,38 +296,67 @@ export const SIDE_PROJECTS = [
   {
     id: 'heart',
     name: 'Heart Disease Predictor',
-    what: 'Predicts heart-disease risk from medical parameters — Python models (scikit-learn, joblib) served through Django.',
-    stack: ['Python', 'scikit-learn', 'Django'],
+    what: 'Predicts risk from medical parameters — scikit-learn models served through Django.',
     href: 'https://github.com/RahulRajput025/Heart-disease-predictor',
+    figure: 'heart',
+    alt: 'A 3D heart beating over a pulse line',
   },
   {
     id: 'ecommerce',
-    name: 'E-commerce web application',
-    what: 'Payment gateway, cart, wishlist, user profiles, orders and e-mail notifications.',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap'],
+    name: 'E-commerce web app',
+    what: 'Payments, cart, wishlist, profiles and orders — PHP, MySQL and JavaScript.',
     href: 'https://github.com/RahulRajput025/ecommerce_updated-2k24-',
+    figure: 'shop',
+    alt: 'A 3D shopping bag with parcels around it',
   },
-] as const
+] as const satisfies readonly { id: string; name: string; what: string; href: string; figure: FigureKind; alt: string }[]
 
 export const EDUCATION = {
   degree: 'B.Tech, Computer Science & Engineering',
-  school: 'I.K. Gujral Punjab Technical University, Mohali Campus-1',
+  school: 'I.K. Gujral Punjab Technical University, Mohali',
   period: '2019 – 2023',
   cgpa: 8.03,
+  figure: 'cap' as FigureKind,
+  alt: 'A 3D graduation cap',
 } as const
 
-export type Area = { id: string; icon: 'web' | 'mobile' | 'server' | 'spark'; title: string; text: string; chips: string[] }
+export type AreaId = 'frontend' | 'mobile' | 'backend' | 'motion'
+export type Area = { id: AreaId; title: string; text: string; chips: string[]; demo: string }
 export const EXPERTISE: Area[] = [
-  { id: 'web', icon: 'web', title: 'Web applications', text: 'Dashboards, booking flows and storefronts in React and TypeScript.', chips: ['React', 'TypeScript', 'Redux', 'Angular', 'Responsive UI'] },
-  { id: 'mobile', icon: 'mobile', title: 'Mobile apps', text: 'React Native apps published and maintained on Google Play and the App Store.', chips: ['React Native', 'Google Play Console', 'App Store Connect'] },
-  { id: 'backend', icon: 'server', title: 'Backend & real-time', text: 'REST APIs, WebSocket chat and calls, migrations and the data layer behind them.', chips: ['Node.js', 'Express', 'WebSockets', 'Redis Pub/Sub', 'MongoDB', 'PostgreSQL', 'MySQL'] },
-  { id: 'ai', icon: 'spark', title: 'Payments & AI', text: 'Razorpay checkout, wallets and per-minute billing; LLM chat, automated reports and ML deployment.', chips: ['Razorpay', 'LLM integration', 'Python', 'Django', 'scikit-learn'] },
+  {
+    id: 'frontend',
+    title: 'Frontend',
+    text: 'Dashboards, booking flows and storefronts, responsive at every size.',
+    chips: ['React', 'Next.js', 'TypeScript', 'Redux', 'Angular'],
+    demo: 'One layout resizing from desktop to tablet to phone width.',
+  },
+  {
+    id: 'mobile',
+    title: 'Mobile apps',
+    text: 'One codebase, published and maintained on both stores.',
+    chips: ['React Native', 'Google Play', 'App Store'],
+    demo: 'A phone stepping through a list, a booking and a confirmation.',
+  },
+  {
+    id: 'backend',
+    title: 'Backend & real-time',
+    text: 'APIs, WebSocket chat and calls, payments and the data behind them.',
+    chips: ['Node.js', 'WebSockets', 'Redis', 'MongoDB', 'PostgreSQL', 'Razorpay'],
+    demo: 'Requests travelling between a client, an API, a database, a cache and a socket server.',
+  },
+  {
+    id: 'motion',
+    title: 'Animation & 3D',
+    text: 'Scroll motion, micro-interactions and WebGL. This site is the demo.',
+    chips: ['Motion', 'CSS 3D', 'SVG', 'three.js'],
+    demo: 'A value riding an easing curve beside a cube turning in 3D.',
+  },
 ]
-export const TOOLS = ['AWS', 'cPanel', 'Git / GitHub', 'Postman', 'Figma']
+export const TOOLS = ['LLM integration', 'Python', 'Django', 'scikit-learn', 'AWS', 'cPanel', 'Git / GitHub', 'Postman', 'Figma']
 
 export const CONTACT = {
   heading: 'Let’s build *something.*',
-  lead: 'A product to ship, an app to publish, a backend to move — tell me what you need and I’ll reply by e-mail.',
+  lead: 'A freelance project or a collaboration — tell me what you need and I’ll reply by e-mail.',
   /**
    * FormSubmit AJAX endpoint. The first message triggers a one-time activation
    * e-mail to the inbox; after activation, FormSubmit also offers a random alias
@@ -271,14 +364,9 @@ export const CONTACT = {
    */
   endpoint: 'https://formsubmit.co/ajax/rahulrajput02525@gmail.com',
   subject: 'New enquiry from the portfolio',
-  needs: ['Web application', 'Mobile app', 'Backend & APIs', 'Something else'],
+  needs: ['Frontend', 'Mobile app', 'Backend & APIs', 'Animation & 3D', 'Full product', 'Collaboration'],
   success: 'Sent. I’ll reply by e-mail.',
   error: 'That didn’t go through. Please try again, or write to me on LinkedIn.',
-} as const
-
-export const FOOTER = {
-  line: 'Have a product in mind? *Let’s talk.*',
-  note: 'Every message reaches me directly; I reply by e-mail.',
 } as const
 
 export const NAV = [

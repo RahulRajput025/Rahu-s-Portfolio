@@ -21,11 +21,11 @@ export function MotionSwitch({ className = '', label = 'Reduce motion' }: { clas
       <span
         aria-hidden="true"
         className={`relative inline-flex h-5 w-9 shrink-0 rounded-full border transition-colors duration-200 ${
-          on ? 'border-copper bg-[color-mix(in_oklab,var(--copper)_28%,transparent)]' : 'border-rule-strong bg-panel'
+          on ? 'border-accent bg-[color-mix(in_oklab,var(--accent)_28%,transparent)]' : 'border-field bg-panel'
         }`}
       >
         <motion.span
-          className={`absolute left-[2px] top-[2px] h-[14px] w-[14px] rounded-full transition-colors duration-200 ${on ? 'bg-copper' : 'bg-rule-strong'}`}
+          className={`absolute left-[2px] top-[2px] h-[14px] w-[14px] rounded-full transition-colors duration-200 ${on ? 'bg-accent' : 'bg-field'}`}
           initial={false}
           animate={{ x: on ? 16 : 0 }}
           transition={SPRING.knob}
